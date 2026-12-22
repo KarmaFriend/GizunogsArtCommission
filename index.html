@@ -210,17 +210,17 @@
         </div>
         <div style="padding: 26px; border: 1px solid rgba(var(--ink-rgb),0.12); border-radius: 12px; display: flex; flex-direction: column; gap: 14px;">
           <div style="font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14.5px; letter-spacing: 0.14em; color: rgba(var(--ink-rgb),0.78);">Half Body</div>
-          <div style="font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1; padding-top: 12px; border-top: 1px solid rgba(var(--ink-rgb),0.1);">$40</div>
+          <div style="font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1; padding-top: 12px; border-top: 1px solid rgba(var(--ink-rgb),0.1);">$60</div>
           <div style="font-size: 14px; color: rgba(var(--ink-rgb),0.72);">Portrait, waist up</div>
         </div>
         <div style="padding: 26px; border: 1px solid rgba(var(--ink-rgb),0.12); border-radius: 12px; display: flex; flex-direction: column; gap: 14px;">
           <div style="font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14.5px; letter-spacing: 0.14em; color: rgba(var(--ink-rgb),0.78);">Full Body</div>
-          <div style="font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1; padding-top: 12px; border-top: 1px solid rgba(var(--ink-rgb),0.1);">$65</div>
+          <div style="font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1; padding-top: 12px; border-top: 1px solid rgba(var(--ink-rgb),0.1);">$110</div>
           <div style="font-size: 14px; color: rgba(var(--ink-rgb),0.72);">Head to toe</div>
         </div>
         <div style="padding: 26px; border: 1px solid rgba(var(--ink-rgb),0.12); border-radius: 12px; display: flex; flex-direction: column; gap: 14px;">
           <div style="font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14.5px; letter-spacing: 0.14em; color: rgba(var(--ink-rgb),0.78);">Background</div>
-          <div style="font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1; padding-top: 12px; border-top: 1px solid rgba(var(--ink-rgb),0.1);">$18</div>
+          <div style="font-family: 'Instrument Serif', serif; font-size: 40px; line-height: 1; padding-top: 12px; border-top: 1px solid rgba(var(--ink-rgb),0.1);">$25</div>
           <div style="font-size: 14px; color: rgba(var(--ink-rgb),0.72);">Added to any piece</div>
         </div>
       </div>
@@ -359,24 +359,24 @@ const NEW_UPLOAD = n => 'thumbs/2026-11-04/' + encodeURIComponent(n.replace(/\.[
 
 const TIERS_BODY = [
   { name: 'icon', price: '$15' },
-  { name: 'half body', price: '$40' },
-  { name: 'full body', price: '$65' }
+  { name: 'half body', price: '$60' },
+  { name: 'full body', price: '$110' }
 ];
 const TIERS_EXTRA = [
   { name: 'extra half body character', price: '+$25' },
   { name: 'extra full body character', price: '+$45' },
-  { name: 'background', price: '+$18' }
+  { name: 'background', price: '+$25' }
 ];
 
 const U = n => n === 'R&P.png' ? 'uploads/' + encodeURIComponent(n) : 'thumbs/' + encodeURIComponent(n.replace(/\.[^.]+$/, '') + '.jpg');
 const NSFW = ['Jade hsr 2.png', 'Punk exposed.png', 'freua.png'].map(U);
 
 const STYLES = [
-  { key: 'half', label: 'Half-body samples', name: 'half body', accent: 'oklch(0.53 0.19 25)', bg: '#f8f1ea', bgDark: '#1b1315', from: '$40 · extra character +$25',
+  { key: 'half', label: 'Half-body samples', name: 'half body', accent: 'oklch(0.53 0.19 25)', bg: '#f8f1ea', bgDark: '#1b1315', from: '$60 · extra character +$25',
     tiles: [
-      { img: ART, note: 'half body — anime fanart', price: '$40', w: '400px' },
-      { img: U('custom profile pictures.jpg'), note: 'half body — custom character', price: '$40', w: '400px' },
-      { img: U('BnW cell shaded half body.png'), note: 'half body — b&w cell shaded', price: '$40', w: '360px' }
+      { img: ART, note: 'half body — anime fanart', price: '$60', w: '400px' },
+      { img: U('custom profile pictures.jpg'), note: 'half body — custom character', price: '$60', w: '400px' },
+      { img: U('BnW cell shaded half body.png'), note: 'half body — b&w cell shaded', price: '$60', w: '360px' }
     ],
     gallery: [
       { img: ART, note: 'half body — anime fanart' },
@@ -452,11 +452,11 @@ const STYLES = [
       { img: U("xhaal.png"), note: 'half body' },
       { img: U("zani.png"), note: 'half body' }
     ] },
-  { key: 'full', label: 'Full-body samples', name: 'full body', accent: 'oklch(0.50 0.17 300)', bg: '#f5f1f8', bgDark: '#171420', from: '$65 · extra character +$45',
+  { key: 'full', label: 'Full-body samples', name: 'full body', accent: 'oklch(0.50 0.17 300)', bg: '#f5f1f8', bgDark: '#171420', from: '$110 · extra character +$45',
     tiles: [
-      { img: U('freua.png'), note: 'full body — custom character', price: '$65', w: '400px' },
-      { img: NEW_UPLOAD('1.png'), note: 'full body — b&w cell shaded', price: '$65', w: '400px', fit: 'contain', paper: true },
-      { img: U('knight.png'), note: 'full body — custom character', price: '$65', w: '400px' }
+      { img: U('freua.png'), note: 'full body — custom character', price: '$110', w: '400px' },
+      { img: NEW_UPLOAD('1.png'), note: 'full body — b&w cell shaded', price: '$110', w: '400px', fit: 'contain', paper: true },
+      { img: U('knight.png'), note: 'full body — custom character', price: '$110', w: '400px' }
     ],
     sub: [
       { title: 'My \u2018Cats VS Rats Crawlers\u2019 universe characters', tiles: [
