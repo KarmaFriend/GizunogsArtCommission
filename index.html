@@ -2,8 +2,21 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Gizunog's Art Commission</title>
+<title>Gizunog's Art Corner — Portfolio &amp; Commissions</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Gizunog's art portfolio and commission information. Character illustrations, anime fanart, and custom icons. Commissions OPEN.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gizunog's Art Corner">
+<meta property="og:title" content="Gizunog's Art Corner — Portfolio &amp; Commissions">
+<meta property="og:description" content="Character illustrations, anime fanart &amp; custom icons. Icon $15 · Half Body $60 · Full Body $110. Commissions OPEN (4/5 slots).">
+<meta property="og:url" content="https://karmafriend.github.io/GizunogsArtCommission/">
+<meta property="og:image" content="https://karmafriend.github.io/GizunogsArtCommission/thumbs/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gizunog's Art Corner — Portfolio &amp; Commissions">
+<meta name="twitter:description" content="Character illustrations, anime fanart &amp; custom icons. Icon $15 · Half Body $60 · Full Body $110. Commissions OPEN.">
+<meta name="twitter:image" content="https://karmafriend.github.io/GizunogsArtCommission/thumbs/og-preview.jpg">
 <link rel="stylesheet" href="./mobile.css">
 <script src="./support.js"></script>
 </head>
@@ -63,7 +76,7 @@
       </sc-for>
     </nav>
     <div style="display: flex; justify-content: flex-end; align-items: center; min-width: 0;">
-      <button class="theme-toggle" onClick="{{ toggleTheme }}" onPointerDown="{{ pressOn }}" onPointerUp="{{ pressOff }}" onPointerLeave="{{ pressOff }}" title="Toggle dark mode" aria-label="Toggle dark mode" style-hover="box-shadow: inset 0 2px 5px rgba(var(--ink-rgb),0.14), 0 0 0 5px rgba(var(--ink-rgb),0.06)" style="position: relative; display: block; flex: 0 0 auto; width: 76px; height: 38px; padding: 0; box-sizing: border-box; border: 1px solid rgba(var(--ink-rgb),0.14); border-radius: 999px; background: rgba(var(--ink-rgb),0.055); backdrop-filter: blur(10px); cursor: pointer; box-shadow: inset 0 2px 5px rgba(var(--ink-rgb),0.13), 0 0 0 0 rgba(var(--ink-rgb),0); transition: box-shadow 320ms cubic-bezier(.34,1.56,.64,1), background 400ms, border-color 400ms; -webkit-tap-highlight-color: transparent;">
+      <button class="theme-toggle" onClick="{{ toggleTheme }}" onPointerDown="{{ pressOn }}" onPointerUp="{{ pressOff }}" onPointerLeave="{{ pressOff }}" title="Toggle dark mode" aria-label="Toggle dark mode" style-hover="box-shadow: inset 0 2px 5px rgba(var(--ink-rgb),0.14), 0 0 0 5px rgba(var(--ink-rgb),0.06)" style="position: relative; display: block; flex: 0 0 auto; width: 76px; height: 38px; padding: 0; box-sizing: border-box; border: 1px solid rgba(var(--ink-rgb),0.14); border-radius: 999px; background: rgba(var(--ink-rgb),0.055); cursor: pointer; box-shadow: inset 0 2px 5px rgba(var(--ink-rgb),0.13), 0 0 0 0 rgba(var(--ink-rgb),0); transition: box-shadow 320ms cubic-bezier(.34,1.56,.64,1), background 400ms, border-color 400ms; -webkit-tap-highlight-color: transparent;">
         <span style="position: absolute; left: 11px; top: 50%; transform: translateY(-50%); display: flex; color: rgba(var(--ink-rgb),0.55); opacity: {{ trackSunOp }}; transition: opacity 380ms ease;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none"></circle>
@@ -116,22 +129,34 @@
             <sc-for list="{{ styles }}" as="s"><button onClick="{{ s.pick }}" aria-pressed="{{ s.selected }}">{{ s.short }}</button></sc-for>
           </div>
         </div>
-        <div class="sample-controls" style="display: flex; align-items: center; gap: 18px; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14.5px; letter-spacing: 0.1em; text-transform: none; color: rgba(var(--ink-rgb),0.8);">
-          <button onClick="{{ next }}" style="background: none; border: 1px solid rgba(var(--ink-rgb),0.2); color: inherit; width: 28px; height: 28px; padding: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; line-height: 1; font-size: 14.5px; border-radius: 50%; cursor: pointer;" style-hover="border-color: rgba(var(--ink-rgb),0.8)">&#8593;</button>
-          <span>{{ count }}</span>
-          <button onClick="{{ prev }}" style="background: none; border: 1px solid rgba(var(--ink-rgb),0.2); color: inherit; width: 28px; height: 28px; padding: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; line-height: 1; font-size: 14.5px; border-radius: 50%; cursor: pointer;" style-hover="border-color: rgba(var(--ink-rgb),0.8)">&#8595;</button>
-          <span style="width: 46px; height: 1px; background: currentColor; opacity: 0.4;"></span>
-          <span>{{ priceLine }}</span>
+        <div class="sample-controls" style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 14.5px; color: rgba(var(--ink-rgb),0.82);">
+          <div class="desktop-tier-tabs" role="tablist" aria-label="Commission tiers">
+            <sc-for list="{{ styles }}" as="s" hint-placeholder-count="3">
+              <button class="desktop-tier-tab" role="tab" aria-selected="{{ s.selected }}" onClick="{{ s.pick }}" style="background: {{ s.tabBg }}; color: {{ s.tabColor }}; border-color: {{ s.tabBorder }}; font-weight: {{ s.tabWeight }};">{{ s.short }}</button>
+            </sc-for>
+          </div>
+          <span style="width: 36px; height: 1px; background: currentColor; opacity: 0.35;"></span>
+          <span style="letter-spacing: 0.06em;">{{ priceLine }}</span>
         </div>
       </section>
 
       <section class="sample-section" style="padding: 12px 44px 0; animation: {{ animA }} 640ms cubic-bezier(.22,1,.36,1) both;">
         <div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 26px;">
-          <sc-for list="{{ samples }}" as="sm" hint-placeholder-count="2">
+          <sc-for list="{{ samples }}" as="sm" hint-placeholder-count="3">
             <div class="sample-card" style="display: flex; flex-direction: column; gap: 12px; width: {{ sm.w }};">
               <div class="sample-image" style="position: relative; height: 400px; overflow: hidden; border-radius: 12px; background: var(--card); border: 1px solid rgba(var(--ink-rgb),0.1);">
-                <div style="position: absolute; inset: 0; background: {{ sm.bg }};"></div>
-                <sc-if value="{{ sm.empty }}" hint-placeholder-val="{{ true }}">
+                <div style="position: absolute; inset: 0; background: {{ sm.bg }}; filter: {{ sm.filter }}; transition: filter 400ms;"></div>
+                <sc-if value="{{ sm.canOpen }}" hint-placeholder-val="{{ true }}">
+                  <button class="art-open-btn" onClick="{{ sm.open }}" aria-label="{{ sm.openLabel }}"></button>
+                  <span class="art-zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+                </sc-if>
+                <sc-if value="{{ sm.blurred }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ sm.reveal }}" style="position: absolute; inset: 0; width: 100%; border: 0; background: rgba(0,0,0,0.32); color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: 'Zen Kaku Gothic New', sans-serif; text-align: center; padding: 16px;">
+                    <span style="font-size: 20px; letter-spacing: 0.14em; font-weight: 700;">NSFW</span>
+                    <span style="font-size: 14.5px;">Click to reveal image</span>
+                  </button>
+                </sc-if>
+                <sc-if value="{{ sm.empty }}" hint-placeholder-val="{{ false }}">
                   <div style="position: absolute; inset: 0; box-sizing: border-box; background-image: repeating-linear-gradient(135deg, rgba(var(--ink-rgb),0.07) 0 6px, transparent 6px 13px);"></div>
                 </sc-if>
               </div>
@@ -144,13 +169,24 @@
         </div>
       </section>
 
-      <div class="home-spacer" style="height: 90px;"></div>
+      <div class="home-cta-row">
+        <button class="cta-primary" onClick="{{ goContact }}" style="background: {{ accentSoft }}; border: 1px solid {{ accent }}; color: var(--ink);">Request a commission <span aria-hidden="true">&#8594;</span></button>
+        <button class="cta-secondary" onClick="{{ goPricing }}">Pricing &amp; rules</button>
+        <button class="cta-secondary" onClick="{{ goArt }}">Browse full gallery</button>
+      </div>
+
+      <div class="home-spacer" style="height: 76px;"></div>
     </main>
   </sc-if>
 
   <sc-if value="{{ isArt }}" hint-placeholder-val="{{ false }}">
     <main class="gallery-page" style="padding: 52px 44px 90px; animation: giz-in 560ms cubic-bezier(.22,1,.36,1) both;">
-      <h1 style="margin: 0 0 26px; font-family: 'Instrument Serif', serif; font-size: 46px; font-weight: 400;">My art</h1>
+      <h1 style="margin: 0 0 18px; font-family: 'Instrument Serif', serif; font-size: 46px; font-weight: 400;">My art</h1>
+      <div class="gallery-chips" role="group" aria-label="Filter artwork by category">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+          <button class="gallery-chip" aria-pressed="{{ c.active }}" onClick="{{ c.pick }}" style="background: {{ c.bg }}; border: 1px solid {{ c.border }}; color: {{ c.color }}; font-weight: {{ c.weight }};">{{ c.label }}</button>
+        </sc-for>
+      </div>
       <div ref="{{ gridRef }}" style="display: flex; flex-direction: column; gap: 10px; animation: {{ animG }} 520ms both;">
         <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="1">
         <div style="display: flex; flex-direction: column; gap: 18px;">
@@ -165,9 +201,12 @@
         <sc-for list="{{ sec.columns }}" as="col" hint-placeholder-count="4">
         <div style="flex: 1 1 0; min-width: 0;">
         <sc-for list="{{ col.tiles }}" as="g" hint-placeholder-count="3">
-          <div class="gallery-tile" onMouseEnter="{{ g.enter }}" onMouseLeave="{{ g.leave }}" style="break-inside: avoid; margin-bottom: 14px; position: relative; overflow: hidden; border-radius: 12px; border: 1px solid rgba(var(--ink-rgb),0.1); background: var(--card); height: {{ g.height }}; transition: height 560ms cubic-bezier(.22,1,.36,1);">
-            <div class="gallery-image" style="position: absolute; inset: -30px; background: {{ g.bg }}; filter: {{ g.filter }}; transition: filter 400ms;"></div>
-            <sc-if value="{{ g.canOpen }}"><button class="mobile-art-open" onClick="{{ g.open }}" aria-label="{{ g.openLabel }}"></button></sc-if>
+          <div class="gallery-tile" style="break-inside: avoid; margin-bottom: 14px; position: relative; overflow: hidden; border-radius: 12px; border: 1px solid rgba(var(--ink-rgb),0.1); background: var(--card); height: {{ g.height }};">
+            <div class="gallery-image" style="position: absolute; inset: 0; background: {{ g.bg }}; filter: {{ g.filter }}; transition: filter 400ms;"></div>
+            <sc-if value="{{ g.canOpen }}" hint-placeholder-val="{{ true }}">
+              <button class="art-open-btn" onClick="{{ g.open }}" aria-label="{{ g.openLabel }}"></button>
+              <span class="art-zoom-badge" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></span>
+            </sc-if>
             <sc-if value="{{ g.blurred }}" hint-placeholder-val="{{ false }}">
               <button onClick="{{ g.reveal }}" style="position: absolute; inset: 0; width: 100%; border: 0; background: rgba(0,0,0,0.28); color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: 'Zen Kaku Gothic New', sans-serif; text-align: center; padding: 16px;">
                 <span style="font-size: 20px; letter-spacing: 0.14em; font-weight: 700;">NSFW</span>
@@ -250,6 +289,34 @@
         </div>
       </div>
 
+      <div style="margin-top: 52px; display: flex; align-items: center; gap: 18px;">
+        <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400;">How it works</h2>
+        <span style="flex: 1; height: 1px; background: rgba(var(--ink-rgb),0.14);"></span>
+      </div>
+      <div style="margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;">
+        <div style="padding: 22px 24px; border: 1px solid rgba(var(--ink-rgb),0.12); border-radius: 12px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: baseline; gap: 10px;">
+            <span style="font-family: 'Instrument Serif', serif; font-size: 26px; color: {{ accent }};">01</span>
+            <span style="font-size: 15px; font-weight: 500;">Send your idea</span>
+          </div>
+          <span style="font-size: 14.5px; line-height: 1.65; color: rgba(var(--ink-rgb),0.82); text-wrap: pretty;">Message me on Discord with character references, chosen tier, and any background or extra character requests.</span>
+        </div>
+        <div style="padding: 22px 24px; border: 1px solid rgba(var(--ink-rgb),0.12); border-radius: 12px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: baseline; gap: 10px;">
+            <span style="font-family: 'Instrument Serif', serif; font-size: 26px; color: {{ accent }};">02</span>
+            <span style="font-size: 15px; font-weight: 500;">Quote &amp; upfront</span>
+          </div>
+          <span style="font-size: 14.5px; line-height: 1.65; color: rgba(var(--ink-rgb),0.82); text-wrap: pretty;">We agree on the final price before work begins. Once confirmed, 60% PayPal upfront reserves your slot.</span>
+        </div>
+        <div style="padding: 22px 24px; border: 1px solid rgba(var(--ink-rgb),0.12); border-radius: 12px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: baseline; gap: 10px;">
+            <span style="font-family: 'Instrument Serif', serif; font-size: 26px; color: {{ accent }};">03</span>
+            <span style="font-size: 15px; font-weight: 500;">Revisions &amp; 4K export</span>
+          </div>
+          <span style="font-size: 14.5px; line-height: 1.65; color: rgba(var(--ink-rgb),0.82); text-wrap: pretty;">Review milestones with up to 5 free revisions, settle the remaining 40%, and receive your final 4K artwork.</span>
+        </div>
+      </div>
+
       <div style="margin-top: 56px; display: flex; align-items: center; gap: 18px;">
         <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 32px; font-weight: 400;">Terms &amp; scope</h2>
         <span style="flex: 1; height: 1px; background: rgba(var(--ink-rgb),0.14);"></span>
@@ -298,6 +365,14 @@
           <div style="display: flex; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(var(--ink-rgb),0.08);"><span style="color: oklch(0.62 0.19 25);">&#215;</span><span style="text-wrap: pretty;">Portraits of real people, only OCs or fictional characters</span></div>
         </div>
       </div>
+
+      <div class="pricing-cta-card">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 34px; font-weight: 400;">Ready to commission?</h2>
+          <p style="margin: 0; font-size: 15px; color: rgba(var(--ink-rgb),0.8);">4/5 slots are currently open. Grab the quick DM template on the contact page to get started.</p>
+        </div>
+        <button class="cta-primary" onClick="{{ goContact }}" style="background: {{ accentSoft }}; border: 1px solid {{ accent }}; color: var(--ink);">Commission me on Discord <span aria-hidden="true">&#8594;</span></button>
+      </div>
     </main>
   </sc-if>
 
@@ -336,14 +411,55 @@
           </button></sc-if>
         </sc-for>
       </div>
+
+      <div class="contact-brief-card">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-size: 30px; font-weight: 400;">What to include in your message</h2>
+          <span style="font-size: 13.5px; color: rgba(var(--ink-rgb),0.66);">Helps me quote your piece faster</span>
+        </div>
+        <div class="brief-grid">
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span style="font-size: 13px; letter-spacing: 0.08em; color: {{ accent }};">Tier</span>
+            <span style="font-size: 14.5px; color: rgba(var(--ink-rgb),0.86);">Icon ($15), Half Body ($60), or Full Body ($110)</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span style="font-size: 13px; letter-spacing: 0.08em; color: {{ accent }};">Extras</span>
+            <span style="font-size: 14.5px; color: rgba(var(--ink-rgb),0.86);">Extra characters, background (+$25), or rush</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span style="font-size: 13px; letter-spacing: 0.08em; color: {{ accent }};">References</span>
+            <span style="font-size: 14.5px; color: rgba(var(--ink-rgb),0.86);">Character sheets, outfit refs, or visual links</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 3px;">
+            <span style="font-size: 13px; letter-spacing: 0.08em; color: {{ accent }};">Pose &amp; vibe</span>
+            <span style="font-size: 14.5px; color: rgba(var(--ink-rgb),0.86);">Expression, mood, and whether posting publicly is OK</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <button class="cta-primary" onClick="{{ copyBrief }}" style="background: {{ accentSoft }}; border: 1px solid {{ accent }}; color: var(--ink);">{{ briefLabel }}</button>
+          <button class="cta-secondary" onClick="{{ goPricing }}">Review pricing &amp; rules</button>
+        </div>
+      </div>
     </main>
   </sc-if>
 
-  <sc-if value="{{ viewerOpen }}">
+  <sc-if value="{{ viewerOpen }}" hint-placeholder-val="{{ false }}">
     <div class="art-viewer-backdrop" onClick="{{ closeViewer }}">
       <div class="art-viewer" role="dialog" aria-modal="true" aria-label="Artwork preview" onClick="{{ closeViewer }}" onKeyDown="{{ viewerKeys }}">
         <button ref="{{ closeRef }}" class="viewer-close" onClick="{{ closeViewer }}" aria-label="Close artwork preview"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-        <img src="{{ viewerSrc }}" alt="{{ viewerAlt }}" onClick="{{ stopClick }}">
+        <sc-if value="{{ viewerHasNav }}" hint-placeholder-val="{{ false }}">
+          <button class="viewer-nav viewer-prev" onClick="{{ viewerPrev }}" aria-label="Previous artwork"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+          <button class="viewer-nav viewer-next" onClick="{{ viewerNext }}" aria-label="Next artwork"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+        </sc-if>
+        <div class="art-viewer-stage" onClick="{{ stopClick }}">
+          <img src="{{ viewerSrc }}" alt="{{ viewerAlt }}" style="background: {{ viewerBg }};">
+        </div>
+        <div class="viewer-caption" onClick="{{ stopClick }}">
+          <span>{{ viewerAlt }}</span>
+          <sc-if value="{{ viewerHasNav }}" hint-placeholder-val="{{ false }}">
+            <span class="viewer-counter">{{ viewerCounter }}</span>
+          </sc-if>
+        </div>
       </div>
     </div>
   </sc-if>
@@ -368,7 +484,7 @@ const TIERS_EXTRA = [
   { name: 'background', price: '+$25' }
 ];
 
-const U = n => n === 'R&P.png' ? 'uploads/' + encodeURIComponent(n) : 'thumbs/' + encodeURIComponent(n.replace(/\.[^.]+$/, '') + '.jpg');
+const U = n => 'thumbs/' + encodeURIComponent(n.replace(/\.[^.]+$/, '') + '.jpg');
 const NSFW = ['Jade hsr 2.png', 'Punk exposed.png', 'freua.png'].map(U);
 
 const STYLES = [
@@ -548,18 +664,74 @@ const CONTACTS = [
   { name: 'Twitter', handle: '@Gizunog', url: 'https://x.com/gizunog', icon: 'https://cdn.simpleicons.org/x/e7eaf0' }
 ];
 
+const BRIEF_TEMPLATE = [
+  "Hi Gizunog! I'd love to request a commission:",
+  "- Tier: (Icon $15 / Half Body $60 / Full Body $110)",
+  "- Extras: (None / Extra character / Background +$25 / Rush)",
+  "- Character reference(s): ",
+  "- Pose / expression / vibe: ",
+  "- Posting permission: (OK to post publicly / Keep private)"
+].join("\n");
+
+function parseRouteHash() {
+  if (typeof window === 'undefined') return { page: 'home', artPage: 0, hasHash: false };
+  const raw = (window.location.hash || '').replace(/^#\/?/, '').toLowerCase();
+  if (!raw) return { page: 'home', artPage: 0, hasHash: false };
+  const parts = raw.split('/');
+  const head = parts[0];
+  if (head === 'art') {
+    const p = parseInt(parts[1], 10);
+    return { page: 'art', artPage: (!isNaN(p) && p > 0) ? p - 1 : 0, hasHash: true };
+  }
+  if (head === 'pricing' || head === 'contact' || head === 'home') {
+    return { page: head, artPage: 0, hasHash: true };
+  }
+  return { page: 'home', artPage: 0, hasHash: false };
+}
+
 class Component extends DCLogic {
-  state = {
-    theme: 'light', curtain: true, page: 'home', sel: 0, gallerySel: 'all', artPage: 0,
-    colW: 0, ratios: {}, hover: -1, revealed: {}, viewer: null, viewportWidth: typeof window !== 'undefined' ? window.innerWidth : 1200
-  };
+  constructor(props) {
+    super(props);
+    const r = parseRouteHash();
+    let seen = false;
+    try { seen = sessionStorage.getItem('giz-welcomed') === '1'; } catch (e) {}
+    this.state = {
+      theme: 'light',
+      curtain: !seen && !r.hasHash,
+      page: r.page,
+      sel: 0,
+      gallerySel: 'all',
+      artPage: r.artPage,
+      colW: 0,
+      ratios: {},
+      revealed: {},
+      viewer: null,
+      viewerList: [],
+      viewerIdx: -1,
+      discordCopied: false,
+      briefCopied: false,
+      viewportWidth: typeof window !== 'undefined' ? window.innerWidth : 1200
+    };
+  }
 
   grid = React.createRef();
   closeButton = React.createRef();
   loadedImages = new Set();
+
   columns() { return this.state.viewportWidth <= 700 ? 2 : this.state.viewportWidth <= 1000 ? 3 : (this.props.galleryColumns ?? 4); }
+
+  syncHash(page, artPage) {
+    if (typeof window === 'undefined') return;
+    const next = page === 'art' && artPage > 0 ? '#art/' + (artPage + 1) : '#' + page;
+    if (window.location.hash !== next) {
+      try { window.history.pushState(null, '', next); } catch (e) { window.location.hash = next; }
+    }
+  }
+
   loadVisibleArt() {
-    const tiles = this.state.page === 'art' ? this.artTiles().slice(this.state.artPage * PER_PAGE, (this.state.artPage + 1) * PER_PAGE) : this.state.page === 'home' ? STYLES[this.state.sel].tiles : [];
+    const tiles = this.state.page === 'art'
+      ? this.artTiles().slice(this.state.artPage * PER_PAGE, (this.state.artPage + 1) * PER_PAGE)
+      : this.state.page === 'home' ? STYLES[this.state.sel].tiles : [];
     tiles.forEach(t => {
       if (!t.img || this.loadedImages.has(t.img)) return;
       this.loadedImages.add(t.img);
@@ -568,9 +740,26 @@ class Component extends DCLogic {
       im.src = t.img;
     });
   }
-  closeViewer() { this.setState({ viewer: null }); if (this.viewerTrigger) this.viewerTrigger.focus(); }
-  openArtwork(t) { this.viewerTrigger = document.activeElement; this.setState({ viewer: t }); }
 
+  closeViewer() {
+    this.setState({ viewer: null, viewerList: [], viewerIdx: -1 });
+    if (this.viewerTrigger) this.viewerTrigger.focus();
+  }
+
+  openArtwork(t, list) {
+    this.viewerTrigger = document.activeElement;
+    const viewable = (list || [t]).filter(x => x && x.img && (!NSFW.includes(x.img) || !!this.state.revealed[x.img]));
+    const idx = Math.max(0, viewable.findIndex(x => x.img === t.img));
+    this.setState({ viewer: viewable[idx] || t, viewerList: viewable, viewerIdx: idx });
+  }
+
+  stepViewer(delta, e) {
+    if (e) e.stopPropagation();
+    const list = this.state.viewerList || [];
+    if (list.length < 2) return;
+    const next = (this.state.viewerIdx + delta + list.length) % list.length;
+    this.setState({ viewer: list[next], viewerIdx: next });
+  }
 
   dark() {
     return (this.state.theme || 'light') === 'dark';
@@ -593,9 +782,19 @@ class Component extends DCLogic {
     try { saved = localStorage.getItem('giz-theme'); } catch (e) {}
     if (saved) this.setState({ theme: saved });
     this.applyTheme();
-    this.t = setTimeout(() => this.setState({ curtain: false }), 1650);
+    if (this.state.curtain) {
+      try { sessionStorage.setItem('giz-welcomed', '1'); } catch (e) {}
+      this.t = setTimeout(() => this.setState({ curtain: false }), 1650);
+    }
+    this.onHashChange = () => {
+      const r = parseRouteHash();
+      const max = Math.max(0, Math.ceil(this.artTiles().length / PER_PAGE) - 1);
+      this.setState({ page: r.page, artPage: Math.min(r.artPage, max), viewer: null });
+    };
+    window.addEventListener('hashchange', this.onHashChange);
+    window.addEventListener('popstate', this.onHashChange);
     this.measure = () => {
-      if (window.innerWidth !== this.state.viewportWidth) this.setState({ viewportWidth: window.innerWidth, colW: 0, hover: -1 });
+      if (window.innerWidth !== this.state.viewportWidth) this.setState({ viewportWidth: window.innerWidth, colW: 0 });
       const el = this.grid && this.grid.current;
       if (!el) return;
       const cols = this.columns();
@@ -605,36 +804,65 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.measure);
     this.ri = setInterval(this.measure, 400);
     this.loadVisibleArt();
-    this.escapeViewer = e => { if (e.key === 'Escape' && this.state.viewer) this.closeViewer(); };
-    document.addEventListener('keydown', this.escapeViewer);
+    this.onKeyDown = e => {
+      if (!this.state.viewer) return;
+      if (e.key === 'Escape') this.closeViewer();
+      else if (e.key === 'ArrowLeft') this.stepViewer(-1);
+      else if (e.key === 'ArrowRight') this.stepViewer(1);
+    };
+    document.addEventListener('keydown', this.onKeyDown);
   }
-  componentWillUnmount() { clearTimeout(this.t); clearInterval(this.ri); window.removeEventListener('resize', this.measure); document.removeEventListener('keydown', this.escapeViewer); document.body.style.overflow = ''; }
+
+  componentWillUnmount() {
+    clearTimeout(this.t);
+    clearTimeout(this.briefTimer);
+    clearInterval(this.ri);
+    window.removeEventListener('resize', this.measure);
+    window.removeEventListener('hashchange', this.onHashChange);
+    window.removeEventListener('popstate', this.onHashChange);
+    document.removeEventListener('keydown', this.onKeyDown);
+    document.body.style.overflow = '';
+  }
 
   top() { if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  go(page) { this.setState({ page, hover: -1 }); this.top(); }
+
+  go(page) {
+    this.setState({ page });
+    this.syncHash(page, page === 'art' ? this.state.artPage : 0);
+    this.top();
+  }
+
   styleBy(key) { return STYLES.find(s => s.key === key) || STYLES[0]; }
 
-  tileFrom(t, idx, forceH) {
-    const ratio = (t.img ? this.state.ratios[t.img] : 1.15) || 1.15;
-    const crop = CROPS[idx % CROPS.length];
-    const natural = this.state.colW ? Math.round(this.state.colW * ratio) : 0;
-    const h = forceH ? forceH + 'px' : natural ? Math.round(natural * crop) + 'px' : HEIGHTS[idx % HEIGHTS.length];
-    const full = natural ? Math.max(natural, forceH || 0) + 'px' : h;
+  tileFrom(t, idx, naturalH, pageTiles) {
+    const fallbackH = HEIGHTS[idx % HEIGHTS.length];
+    const h = naturalH ? naturalH + 'px' : fallbackH;
+    const isNsfw = !!t.img && NSFW.includes(t.img) && !this.state.revealed[t.img];
     return {
       bg: t.img ? 'url("' + t.img + '") ' + (t.pos || 'center') + '/cover no-repeat' + (t.paper ? ' #fff' : '') : 'transparent',
-      empty: !t.img, note: t.note, canOpen: !!t.img && (!NSFW.includes(t.img) || !!this.state.revealed[t.img]), openLabel: 'View artwork: ' + t.note, open: () => this.openArtwork(t),
-      blurred: !!t.img && NSFW.includes(t.img) && !this.state.revealed[t.img],
-      filter: t.img && NSFW.includes(t.img) && !this.state.revealed[t.img] ? 'blur(26px)' : 'none',
+      empty: !t.img,
+      note: t.note,
+      canOpen: !!t.img && !isNsfw,
+      openLabel: 'View artwork: ' + t.note,
+      open: () => this.openArtwork(t, pageTiles),
+      blurred: isNsfw,
+      filter: isNsfw ? 'blur(26px)' : 'none',
       reveal: () => this.setState(s => ({ revealed: Object.assign({}, s.revealed, { [t.img]: true }) })),
-      height: this.state.viewportWidth <= 700 && natural ? natural + 'px' : this.state.hover === idx ? full : h,
-      enter: () => { if (this.state.viewportWidth > 700) this.setState({ hover: idx }); },
-      leave: () => this.setState({ hover: -1 })
+      height: h
     };
   }
 
-  artTiles() {
+  artTiles(selOverride) {
+    const sel = selOverride !== undefined ? selOverride : (this.state.gallerySel || 'all');
+    let src = ALL_TILES;
+    if (sel === 'latest') {
+      src = NEW_ARTWORK;
+    } else if (sel !== 'all') {
+      const grp = STYLES.find(s => s.key === sel);
+      src = grp ? grp.tiles.concat(grp.gallery || [], (grp.sub || []).reduce((b, s) => b.concat(s.tiles), [])) : ALL_TILES;
+    }
     const seen = {};
-    return ALL_TILES.filter(t => !seen[t.img] && (seen[t.img] = 1));
+    return src.filter(t => !seen[t.img] && (seen[t.img] = 1));
   }
 
   gallerySections() {
@@ -647,41 +875,56 @@ class Component extends DCLogic {
     const cols2 = [];
     for (let i = 0; i < n; i++) cols2.push({ items: [], h: 0 });
     tiles.forEach((t, i) => {
-      const ratio = (t.img ? this.state.ratios[t.img] : 1.15) || 1.15;
-      const th = Math.round(colW * ratio * CROPS[(start + i) % CROPS.length]);
+      const rawRatio = (t.img ? this.state.ratios[t.img] : 1) || 1;
+      const ratio = Math.min(Math.max(rawRatio, 0.55), 1.45);
+      const th = Math.round(colW * ratio);
       const col = cols2.reduce((m, x) => x.h < m.h ? x : m, cols2[0]);
       col.items.push({ t, idx: start + i, h: th });
       col.h += th + GAP;
     });
-    const maxH = Math.max(...cols2.map(x => x.h));
-    cols2.forEach(x => { const last = x.items[x.items.length - 1]; if (last) last.h += maxH - x.h; });
-    const c = cols2.map(x => ({ tiles: x.items.map(it => this.tileFrom(it.t, it.idx, this.state.colW ? it.h : 0)) }));
+    const c = cols2.map(x => ({ tiles: x.items.map(it => this.tileFrom(it.t, it.idx, this.state.colW ? it.h : 0, tiles)) }));
     return [{ title: '', hasTitle: false, columns: c, maxW: '100%' }];
   }
 
   goPage(p) {
-    const max = Math.ceil(this.artTiles().length / PER_PAGE) - 1;
-    this.setState({ artPage: Math.max(0, Math.min(max, p)) });
+    const max = Math.max(0, Math.ceil(this.artTiles().length / PER_PAGE) - 1);
+    const next = Math.max(0, Math.min(max, p));
+    this.setState({ artPage: next });
+    this.syncHash('art', next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   renderVals() {
     const st = this.state;
     const S = STYLES[st.sel];
-    const soft = a => a.replace(')', ' / 0.34)');
+    const soft = a => a.replace(')', ' / 0.24)');
     const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+    const totalPages = Math.max(1, Math.ceil(this.artTiles().length / PER_PAGE));
+    const accent = S.accent.replace(/oklch\(0\.\d+/, m => {
+      const l = parseFloat(m.slice(6));
+      return 'oklch(' + (this.dark() ? Math.min(0.86, l + 0.22) : Math.max(0.34, l - 0.1)).toFixed(2);
+    });
+    const accentSoft = soft(S.accent);
+    const viewerList = st.viewerList || [];
 
     return {
       curtain: st.curtain && (this.props.showWelcome ?? true),
       galleryCols: this.columns(),
-      viewerOpen: !!st.viewer, viewerSrc: st.viewer ? st.viewer.img : '', viewerAlt: st.viewer ? st.viewer.note : '',
-      closeRef: this.closeButton, closeViewer: () => this.closeViewer(), stopClick: e => e.stopPropagation(),
+      viewerOpen: !!st.viewer,
+      viewerSrc: st.viewer ? st.viewer.img : '',
+      viewerAlt: st.viewer ? st.viewer.note : '',
+      viewerBg: st.viewer && st.viewer.paper ? '#fff' : 'transparent',
+      viewerHasNav: viewerList.length > 1,
+      viewerCounter: viewerList.length > 1 ? ((st.viewerIdx + 1) + ' / ' + viewerList.length) : '',
+      viewerPrev: e => this.stepViewer(-1, e),
+      viewerNext: e => this.stepViewer(1, e),
+      closeRef: this.closeButton,
+      closeViewer: () => this.closeViewer(),
+      stopClick: e => e.stopPropagation(),
       viewerKeys: e => { if (e.key === 'Tab') { e.preventDefault(); if (this.closeButton.current) this.closeButton.current.focus(); } },
-      accent: S.accent.replace(/oklch\(0\.\d+/, m => {
-        const l = parseFloat(m.slice(6));
-        return 'oklch(' + (this.dark() ? Math.min(0.86, l + 0.22) : Math.max(0.34, l - 0.1)).toFixed(2);
-      }),
-      accentSoft: soft(S.accent), bg: this.dark() ? (S.bgDark || '#14161b') : S.bg,
+      accent,
+      accentSoft,
+      bg: this.dark() ? (S.bgDark || '#14161b') : S.bg,
       isDark: this.dark(), isLight: !this.dark(),
       knobTransform: 'translateX(' + (this.dark() ? 38 : 0) + 'px) scale(' + (this.state.press ? 0.9 : 1) + ')',
       knobGlow: 'radial-gradient(circle, ' + S.accent.replace(')', ' / ' + (this.dark() ? 0.3 : 0.24) + ')') + ', transparent 68%)',
@@ -705,18 +948,26 @@ class Component extends DCLogic {
       isHome: st.page === 'home', isArt: st.page === 'art',
       isPricing: st.page === 'pricing', isContact: st.page === 'contact',
       goHome: () => this.go('home'),
+      goArt: () => this.go('art'),
+      goPricing: () => this.go('pricing'),
+      goContact: () => this.go('contact'),
 
       nav: NAV.map(([key, label]) => ({
         label, short: {home: 'Home', art: 'My art', pricing: 'Pricing', contact: 'Contact'}[key], current: st.page === key ? 'page' : undefined,
         icon: {home: 'M3 10l9-7 9 7M5 9v12h5v-7h4v7h5V9', art: 'M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M8 8h.01', pricing: 'M7 3h10v18l-3-2-2 2-2-2-3 2zM10 7h4M10 11h4M10 15h2', contact: 'M4 4h16v13H9l-5 4zM8 8h8M8 12h5'}[key],
-        color: st.page === key ? S.accent : 'rgba(var(--ink-rgb),0.8)',
-        pill: st.page === key ? soft(S.accent) : 'transparent',
-        line: st.page === key ? S.accent : 'transparent',
+        color: st.page === key ? accent : 'rgba(var(--ink-rgb),0.8)',
+        pill: st.page === key ? accentSoft : 'transparent',
+        line: st.page === key ? accent : 'transparent',
         go: () => this.go(key)
       })),
 
       styles: STYLES.map((s, i) => ({
-        key: s.key, label: s.label, short: ['Half body', 'Full body', 'Icons'][i], selected: i === st.sel, dim: i === st.sel ? 1 : 0.26,
+        key: s.key, label: s.label, short: ['Half body', 'Full body', 'Icons'][i],
+        selected: i === st.sel, dim: i === st.sel ? 1 : 0.26,
+        tabBg: i === st.sel ? accentSoft : 'transparent',
+        tabBorder: i === st.sel ? accent : 'transparent',
+        tabColor: i === st.sel ? 'var(--ink)' : 'rgba(var(--ink-rgb),0.68)',
+        tabWeight: i === st.sel ? 500 : 400,
         pick: () => this.setState({ sel: i })
       })),
       wheel: 'translateY(' + (-st.sel * 92) + 'px)',
@@ -725,38 +976,66 @@ class Component extends DCLogic {
       selKey: S.key, selLabel: S.label,
       prev: () => this.setState({ sel: (st.sel - 1 + STYLES.length) % STYLES.length }),
       next: () => this.setState({ sel: (st.sel + 1) % STYLES.length }),
-      samples: S.tiles.map(t => ({
-        bg: t.img ? 'url("' + t.img + '") center/' + (t.fit || 'cover') + ' no-repeat' + (t.paper ? ' #fff' : '') : 'transparent',
-        empty: !t.img, note: t.note, price: t.price, w: t.w || '360px'
-      })),
+      samples: S.tiles.map(t => {
+        const isNsfw = !!t.img && NSFW.includes(t.img) && !st.revealed[t.img];
+        return {
+          bg: t.img ? 'url("' + t.img + '") center/' + (t.fit || 'cover') + ' no-repeat' + (t.paper ? ' #fff' : '') : 'transparent',
+          empty: !t.img, note: t.note, price: t.price, w: t.w || '360px',
+          blurred: isNsfw,
+          filter: isNsfw ? 'blur(26px)' : 'none',
+          canOpen: !!t.img && !isNsfw,
+          openLabel: 'View sample: ' + t.note,
+          open: () => this.openArtwork(t, S.tiles),
+          reveal: () => this.setState(prev => ({ revealed: Object.assign({}, prev.revealed, { [t.img]: true }) }))
+        };
+      }),
 
-      chips: [{ key: 'all', label: 'Everything' }].concat(GALLERY_GROUPS.map(s => ({ key: s.key, label: s.name })))
+      chips: [
+        { key: 'all', label: 'Everything' },
+        { key: 'latest', label: 'Latest' }
+      ].concat(GALLERY_GROUPS.map(s => ({ key: s.key, label: s.key === 'icon' ? 'Icons' : cap(s.name) })))
         .map(c => ({
-          label: cap(c.label),
-          bg: st.gallerySel === c.key ? soft(S.accent) : 'transparent',
-          border: st.gallerySel === c.key ? S.accent : 'rgba(var(--ink-rgb),0.16)',
-          color: st.gallerySel === c.key ? 'var(--ink)' : 'rgba(var(--ink-rgb),0.65)',
-          pick: () => this.setState({ gallerySel: c.key })
+          label: c.label,
+          active: st.gallerySel === c.key,
+          bg: st.gallerySel === c.key ? accentSoft : 'transparent',
+          border: st.gallerySel === c.key ? accent : 'rgba(var(--ink-rgb),0.16)',
+          color: st.gallerySel === c.key ? 'var(--ink)' : 'rgba(var(--ink-rgb),0.72)',
+          weight: st.gallerySel === c.key ? 500 : 400,
+          pick: () => {
+            this.setState({ gallerySel: c.key, artPage: 0 });
+            this.syncHash('art', 0);
+          }
         })),
       gallerySel: st.gallerySel,
       gridRef: this.grid,
       sections: this.gallerySections(),
-      pages: Array.from({ length: Math.ceil(this.artTiles().length / PER_PAGE) }, (_, i) => ({
+      pages: Array.from({ length: totalPages }, (_, i) => ({
         n: i + 1, label: 'Gallery page ' + (i + 1), current: i === st.artPage ? 'page' : undefined,
-        bg: i === st.artPage ? soft(S.accent) : 'transparent',
-        border: i === st.artPage ? S.accent : 'rgba(var(--ink-rgb),0.16)',
+        bg: i === st.artPage ? accentSoft : 'transparent',
+        border: i === st.artPage ? accent : 'rgba(var(--ink-rgb),0.16)',
         pick: () => this.goPage(i)
       })),
-      prevDisabled: st.artPage === 0, nextDisabled: st.artPage >= Math.ceil(this.artTiles().length / PER_PAGE) - 1,
+      prevDisabled: st.artPage === 0, nextDisabled: st.artPage >= totalPages - 1,
       pagePrev: () => this.goPage(st.artPage - 1),
       pageNext: () => this.goPage(st.artPage + 1),
       prevOp: st.artPage === 0 ? 0.35 : 1,
-      nextOp: st.artPage >= Math.ceil(this.artTiles().length / PER_PAGE) - 1 ? 0.35 : 1,
+      nextOp: st.artPage >= totalPages - 1 ? 0.35 : 1,
 
       discordLabel: st.discordCopied ? 'Copied: gizunog' : 'gizunog · copy username',
       copyDiscord: async () => {
         try { await navigator.clipboard.writeText('gizunog'); this.setState({ discordCopied: true }); }
         catch (e) { this.setState({ discordCopied: false }); }
+      },
+      briefLabel: st.briefCopied ? 'Copied DM template ✓' : 'Copy DM template',
+      copyBrief: async () => {
+        try {
+          await navigator.clipboard.writeText(BRIEF_TEMPLATE);
+          this.setState({ briefCopied: true });
+          clearTimeout(this.briefTimer);
+          this.briefTimer = setTimeout(() => this.setState({ briefCopied: false }), 3000);
+        } catch (e) {
+          this.setState({ briefCopied: false });
+        }
       },
       contacts: CONTACTS.map(c => ({
         name: c.name, handle: c.handle, href: c.url || '#', target: c.url ? '_blank' : '_self',
@@ -766,7 +1045,6 @@ class Component extends DCLogic {
       animA: st.sel % 2 === 0 ? 'giz-in' : 'giz-in-alt',
       animB: st.sel % 2 === 0 ? 'giz-fade' : 'giz-fade-alt',
       animG: st.artPage % 2 === 0 ? 'giz-fade' : 'giz-fade-alt'
-
     };
   }
 }
