@@ -611,14 +611,14 @@ const STYLES = [
 
 // New batches go at the beginning, in the order supplied by the artist.
 const NEW_ARTWORK = [
-  { img: "thumbs/2026-12-30/dorothy_doro.jpg", note: "dorothy and doro" },
-  { img: "thumbs/2026-12-29/christmas_reindeer.jpg", note: "christmas reindeer" },
-  { img: "thumbs/2026-12-29/beach_bikini.jpg", note: "beach bikini" },
-  { img: "thumbs/2026-12-29/bed_portrait.jpg", note: "bed portrait" },
-  { img: "thumbs/2026-12-29/car_dress.jpg", note: "car dress" },
-  { img: "thumbs/2026-12-29/sweater_tease.jpg", note: "sweater tease" },
-  { img: "thumbs/2026-12-29/tactical_crouch.jpg", note: "tactical crouch" },
-  { img: "thumbs/2026-12-29/coat_sketch.jpg", note: "coat sketch" },
+  { img: "thumbs/2026-12-30/dorothy_doro.jpg", note: "dorothy and doro", cat: "half" },
+  { img: "thumbs/2026-12-29/christmas_reindeer.jpg", note: "christmas reindeer", cat: "full" },
+  { img: "thumbs/2026-12-29/beach_bikini.jpg", note: "beach bikini", cat: "half" },
+  { img: "thumbs/2026-12-29/bed_portrait.jpg", note: "bed portrait", cat: "half" },
+  { img: "thumbs/2026-12-29/car_dress.jpg", note: "car dress", cat: "half" },
+  { img: "thumbs/2026-12-29/sweater_tease.jpg", note: "sweater tease", cat: "half" },
+  { img: "thumbs/2026-12-29/tactical_crouch.jpg", note: "tactical crouch", cat: "full" },
+  { img: "thumbs/2026-12-29/coat_sketch.jpg", note: "coat sketch", cat: "half" },
   { img: "thumbs/2026-11-29/poiside.jpg", note: "poiside" },
   { img: "thumbs/2026-11-29/gubba.jpg", note: "gubba" },
   { img: "thumbs/2026-11-29/guhthumb.jpg", note: "guhthumb" },
@@ -860,7 +860,8 @@ class Component extends DCLogic {
       src = NEW_ARTWORK;
     } else if (sel !== 'all') {
       const grp = STYLES.find(s => s.key === sel);
-      src = grp ? grp.tiles.concat(grp.gallery || [], (grp.sub || []).reduce((b, s) => b.concat(s.tiles), [])) : ALL_TILES;
+      const recent = NEW_ARTWORK.filter(t => t.cat === sel);
+      src = grp ? recent.concat(grp.tiles, grp.gallery || [], (grp.sub || []).reduce((b, s) => b.concat(s.tiles), [])) : ALL_TILES;
     }
     const seen = {};
     return src.filter(t => !seen[t.img] && (seen[t.img] = 1));
