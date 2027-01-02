@@ -485,7 +485,7 @@ const TIERS_EXTRA = [
 ];
 
 const U = n => 'thumbs/' + encodeURIComponent(n.replace(/\.[^.]+$/, '') + '.jpg');
-const NSFW = ['Jade hsr 2.png', 'Punk exposed.png', 'freua.png'].map(U);
+const NSFW = ['Jade hsr 2.png', 'Punk exposed.png', 'freua.png'].map(U).concat(['thumbs/2027-01-02/torako_kanemaru_gatebridge.jpg']);
 
 const STYLES = [
   { key: 'half', label: 'Half-body samples', name: 'half body', accent: 'oklch(0.53 0.19 25)', bg: '#f8f1ea', bgDark: '#1b1315', from: '$60 · extra character +$25',
@@ -611,6 +611,7 @@ const STYLES = [
 
 // New batches go at the beginning, in the order supplied by the artist.
 const NEW_ARTWORK = [
+  { img: "thumbs/2027-01-02/torako_kanemaru_gatebridge.jpg", note: "Torako Kanemaru Gatebridge", cat: "full" },
   { img: "thumbs/2026-12-30/dorothy_doro.jpg", note: "dorothy and doro", cat: "half" },
   { img: "thumbs/2026-12-29/christmas_reindeer.jpg", note: "christmas reindeer", cat: "full" },
   { img: "thumbs/2026-12-29/beach_bikini.jpg", note: "beach bikini", cat: "half" },
